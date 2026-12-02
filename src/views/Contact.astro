@@ -1,0 +1,106 @@
+---
+import Layout from "../layouts/Layout.astro";
+import InquiryForm from "../components/InquiryForm.astro";
+import { SITE, TEAM } from "../config";
+import { langFromUrl } from "../i18n";
+
+const lang = langFromUrl(Astro.url);
+
+// What the map searches for. If the pin lands in the wrong place, replace this with the
+// office coordinates from Google Maps (right-click the building → copy "42.xxxx, 23.xxxx").
+const OFFICE_MAP_QUERY = "ул. Папа Йоан Павел II 3, Лозенец, София, България";
+
+const c = {
+  en: {
+    title: "Contact us",
+    desc: `Get in touch with ${SITE.name}: call, email or visit our office.`,
+    lead: "Looking to buy, sell or rent? Send us a message or drop by the office. Coffee is on us.",
+    agencyEmail: "Agency email",
+    office: "Office",
+    hours: "Working hours",
+    send: "Send us a message",
+    reply: "We reply within one business day.",
+    map: "Office location",
+    openMap: "Open in Google Maps",
+  },
+  bg: {
+    title: "Свържете се с нас",
+    desc: `Свържете се с ${SITE.name}: обадете се, пишете ни или ни посетете в офиса.`,
+    lead: "Искате да купите, продадете или наемете имот? Изпратете ни съобщение или се отбийте в офиса. Кафето е от нас.",
+    agencyEmail: "Имейл на агенцията",
+    office: "Офис",
+    hours: "Работно време",
+    send: "Изпратете ни съобщение",
+    reply: "Отговаряме до един работен ден.",
+    map: "Местоположение на офиса",
+    openMap: "Отвори в Google Maps",
+  },
+}[lang];
+---
+
+<Layout title={c.title} description={c.desc}>
+  <section class="bg-brand-900 py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <h1 class="font-display text-4xl font-bold text-white">{c.title}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-slate-300">{c.lead}</p>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-5">
+    <div class="space-y-6 lg:col-span-2">
+      {TEAM.map((m) => (
+        <div class="rounded-xl bg-white p-5 ring-1 ring-slate-200">
+          <p class="text-lg font-semibold text-brand-900">{m.firstName[lang]} {m.lastName[lang]}</p>
+          <p class="text-sm text-accent-dark">{m.role[lang]}</p>
+          <a href={`tel:${m.phoneHref}`} class="mt-3 block font-semibold text-brand-900 hover:text-accent-dark">{m.phone}</a>
+          <a href={`mailto:${m.email}`} class="mt-1 block text-sm break-all text-slate-600 hover:text-accent-dark">{m.email}</a>
+        </div>
+      ))}
+      {[
+        { t: c.agencyEmail, v: SITE.email, href: `mailto:${SITE.email}` },
+        { t: "WhatsApp / Viber", v: SITE.phone, href: `https://wa.me/${SITE.whatsapp}` },
+        { t: c.office, v: SITE.address[lang] },
+        { t: c.hours, v: SITE.hours[lang] },
+      ].map((x) => (
+        <div class="rounded-xl bg-white p-5 ring-1 ring-slate-200">
+          <p class="text-sm text-slate-500">{x.t}</p>
+          {x.href ? (
+            <a href={x.href} class="mt-1 block font-semibold text-brand-900 hover:text-accent-dark">{x.v}</a>
+          ) : (
+            <p class="mt-1 font-semibold text-brand-900">{x.v}</p>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <div class="space-y-6 lg:col-span-3">
+      <div class="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+        <h2 class="text-2xl font-semibold text-brand-900">{c.send}</h2>
+        <p class="mt-1 mb-6 text-slate-500">{c.reply}</p>
+        <InquiryForm />
+      </div>
+
+      <!-- Office map, under the form. Google Maps shows a red pin on the address it finds. -->
+      <div class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+        <iframe
+          title={c.map}
+          class="block h-64 w-full"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src={`https://maps.google.com/maps?q=${encodeURIComponent(OFFICE_MAP_QUERY)}&z=16&hl=${lang}&output=embed`}
+        ></iframe>
+        <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-sm">
+          <span class="text-slate-600">{SITE.address[lang]}</span>
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(OFFICE_MAP_QUERY)}`}
+            target="_blank"
+            rel="noopener"
+            class="font-semibold text-brand-700 hover:underline"
+          >
+            {c.openMap} →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,36 @@
+---
+import Layout from "../layouts/Layout.astro";
+import NewsCard from "../components/NewsCard.astro";
+import { sortedArticles } from "../data/news";
+import { SITE } from "../config";
+import { langFromUrl } from "../i18n";
+
+const lang = langFromUrl(Astro.url);
+const c = {
+  en: {
+    title: "Property news",
+    desc: `Property market news, advice and updates from ${SITE.name}.`,
+    lead: "Market updates, buying and selling advice, and news from the agency.",
+  },
+  bg: {
+    title: "Новини за имоти",
+    desc: `Новини от пазара на имоти, съвети и актуална информация от ${SITE.name}.`,
+    lead: "Новини от пазара, съвети за покупка и продажба и новини от агенцията.",
+  },
+}[lang];
+---
+
+<Layout title={c.title} description={c.desc}>
+  <section class="bg-brand-900 py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <h1 class="font-display text-4xl font-bold text-white">{c.title}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-slate-300">{c.lead}</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {sortedArticles.map((a) => <NewsCard article={a} />)}
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,39 @@
+---
+import type { TeamMember } from "../config";
+import { langFromUrl } from "../i18n";
+
+interface Props {
+  member: TeamMember;
+}
+const { member: m } = Astro.props;
+const lang = langFromUrl(Astro.url);
+const first = m.firstName[lang];
+const last = m.lastName[lang];
+const initials = `${first[0]}${last[0]}`;
+---
+
+<!-- Styled after the business cards: sage logo square, light first name, bold uppercase surname -->
+<div class="flex flex-col gap-6 rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200 sm:flex-row sm:items-start">
+  {
+    m.photo ? (
+      <img src={m.photo} alt={`${first} ${last}`} class="h-28 w-28 shrink-0 rounded-xl object-cover" loading="lazy" />
+    ) : (
+      <div class="flex h-28 w-28 shrink-0 items-center justify-center rounded-xl bg-brand-500 font-display text-3xl tracking-widest text-white" aria-hidden="true">
+        {initials}
+      </div>
+    )
+  }
+  <div class="min-w-0">
+    <p class="font-display text-2xl font-light text-slate-700">{first}</p>
+    <p class="text-3xl font-bold tracking-wide text-brand-900 uppercase">{last}</p>
+    <p class="mt-1 text-sm text-accent-dark">{m.role[lang]}</p>
+    <ul class="mt-5 space-y-2 text-sm">
+      <li>
+        <a href={`tel:${m.phoneHref}`} class="font-semibold text-slate-700 hover:text-accent-dark">{m.phone}</a>
+      </li>
+      <li>
+        <a href={`mailto:${m.email}`} class="break-all text-slate-600 hover:text-accent-dark">{m.email}</a>
+      </li>
+    </ul>
+  </div>
+</div>

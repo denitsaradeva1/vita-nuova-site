@@ -1,0 +1,111 @@
+---
+import { SITE, NAV } from "../config";
+import { langFromUrl, localize, stripLang, useT, type Lang } from "../i18n";
+
+const lang = langFromUrl(Astro.url);
+const t = useT(lang);
+const path = stripLang(Astro.url.pathname);
+const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+
+// On desktop the logo links home and "Contact" is the button, so they're left out of the link row
+const desktopNav = NAV.filter((n) => n.href !== "/" && n.href !== "/contact");
+const contact = NAV.find((n) => n.href === "/contact")!;
+const langs: Lang[] = ["bg", "en"];
+---
+
+<header class="sticky top-0 z-50 bg-brand-500 shadow-[0_1px_0_rgba(0,0,0,0.08)]">
+  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6">
+    <a href={localize(lang, "/")} class="flex shrink-0 items-center gap-3" aria-label={`${SITE.name} ${t("header.home")}`}>
+      <img src="/logo-mark-white.png" alt="" class="h-9 w-auto" />
+      <span class="leading-none">
+        <span class="block font-display text-[19px] font-normal tracking-[0.1em] text-white uppercase">{SITE.name}</span>
+        <span class="mt-1 block text-[10px] tracking-[0.42em] text-white/75">real estate</span>
+      </span>
+    </a>
+
+    <div class="hidden items-center gap-4 lg:flex">
+      <nav class="flex items-center">
+        {
+          desktopNav.map((item, i) => (
+            <a
+              href={localize(lang, item.href)}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              class:list={[
+                "px-4 text-[15px] leading-none transition-colors",
+                // thin vertical line between items
+                i > 0 && "border-l border-white/30",
+                isActive(item.href) ? "font-semibold text-white" : "font-medium text-white/75 hover:text-white",
+              ]}
+            >
+              {item.label[lang]}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="flex items-center gap-5 border-l border-white/25 pl-6">
+        <!-- Language switch: current language in bold, the other one is a link to the same page -->
+        <div class="flex items-center gap-1.5 text-xs font-semibold tracking-wider">
+          {
+            langs.map((l, i) => (
+              <>
+                {i > 0 && <span class="text-white/40">·</span>}
+                {l === lang ? (
+                  <span class="text-white">{l.toUpperCase()}</span>
+                ) : (
+                  <a href={localize(l, path)} hreflang={l} lang={l} class="text-white/60 transition-colors hover:text-white">
+                    {l.toUpperCase()}
+                  </a>
+                )}
+              </>
+            ))
+          }
+        </div>
+        <a href={localize(lang, contact.href)} class="btn bg-white px-5 py-2.5 text-sm text-brand-900 hover:bg-brand-50">{contact.label[lang]}</a>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3 lg:hidden">
+      <a
+        href={localize(lang === "en" ? "bg" : "en", path)}
+        hreflang={lang === "en" ? "bg" : "en"}
+        aria-label={t("lang.switchLabel")}
+        class="text-xs font-semibold tracking-wider text-white/80"
+      >
+        {lang === "en" ? "BG" : "EN"}
+      </a>
+      <button id="menu-btn" class="-mr-2 p-2 text-white" aria-label={t("header.menu")} aria-expanded="false">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"
+          ><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path></svg
+        >
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" class="hidden border-t border-white/20 bg-brand-500 px-4 pb-5 lg:hidden">
+    {
+      NAV.map((item) => (
+        <a
+          href={localize(lang, item.href)}
+          class:list={[
+            "block border-b border-white/15 py-3 text-[15px]",
+            isActive(item.href) ? "font-semibold text-white" : "font-medium text-white/80",
+          ]}
+        >
+          {item.label[lang]}
+        </a>
+      ))
+    }
+    <a href={`tel:${SITE.phoneHref}`} class="btn mt-4 w-full bg-white text-brand-900">{t("header.call")} {SITE.phone}</a>
+    <a href={`tel:${SITE.phone2Href}`} class="btn mt-2 w-full border border-white/60 text-white">{t("header.call")} {SITE.phone2}</a>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById("menu-btn")!;
+  const menu = document.getElementById("mobile-menu")!;
+  btn.addEventListener("click", () => {
+    const open = menu.classList.toggle("hidden") === false;
+    btn.setAttribute("aria-expanded", String(open));
+  });
+</script>

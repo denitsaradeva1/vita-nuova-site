@@ -1,0 +1,43 @@
+---
+import Layout from "../layouts/Layout.astro";
+import TeamCard from "../components/TeamCard.astro";
+import { SITE, TEAM } from "../config";
+import { langFromUrl, localize } from "../i18n";
+
+const lang = langFromUrl(Astro.url);
+const c = {
+  en: {
+    title: "Our team",
+    desc: `Meet the ${SITE.name} sales experts in Lozenets, Sofia.`,
+    lead: "Call or write to us directly. You'll speak to the person who handles your property from start to finish.",
+    office: "Our office:",
+    directions: "Get directions",
+  },
+  bg: {
+    title: "Нашият екип",
+    desc: `Запознайте се с експертите по продажби на ${SITE.name} в Лозенец, София.`,
+    lead: "Обадете се или ни пишете директно. Ще говорите с човека, който ще се грижи за имота ви от началото до края.",
+    office: "Нашият офис:",
+    directions: "Как да стигнете",
+  },
+}[lang];
+---
+
+<Layout title={c.title} description={c.desc}>
+  <section class="bg-brand-900 py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <h1 class="font-display text-4xl font-bold text-white">{c.title}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-slate-300">{c.lead}</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-4 py-20 sm:px-6">
+    <div class="grid gap-8 md:grid-cols-2">
+      {TEAM.map((m) => <TeamCard member={m} />)}
+    </div>
+    <p class="mt-12 text-center text-slate-600">
+      {c.office} <span class="font-semibold text-brand-900">{SITE.address[lang]}</span>
+      · <a href={localize(lang, "/contact")} class="font-semibold text-accent-dark hover:underline">{c.directions}</a>
+    </p>
+  </section>
+</Layout>

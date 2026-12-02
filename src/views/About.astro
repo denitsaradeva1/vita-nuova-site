@@ -1,0 +1,103 @@
+---
+import Layout from "../layouts/Layout.astro";
+import TeamCard from "../components/TeamCard.astro";
+import { SITE, TEAM } from "../config";
+import { langFromUrl } from "../i18n";
+
+const lang = langFromUrl(Astro.url);
+const c = {
+  en: {
+    title: "About us",
+    desc: `Meet the team behind ${SITE.name}.`,
+    h1: `About ${SITE.name}`,
+    lead: 'Vita Nuova means "new life". We help people in Sofia buy, sell and rent property with honesty and care.',
+    story: "Our story",
+    storyText: [
+      'Vita Nuova means "new life", and that\'s exactly why we help people start. For 4 years we\'ve been real estate sales experts in Sofia and the surrounding region, making the search for a home a simple, stress-free process.',
+      "To us, every deal is someone's dream: a first home of their own, more space for a growing family, or a safe investment for the future. That's why we listen carefully, check every property, and stay with you from the first viewing until the keys are in your hand.",
+    ],
+    highlights: [
+      { v: "4", l: "years as sales experts" },
+      { v: "Hundreds", l: "of dreams come true and happy clients" },
+    ],
+    officeAlt: "Sofia with the Vita Nuova logo and Vitosha mountain",
+    team: "Meet the team",
+    reviews: "What our clients say",
+    // Replace with real reviews, with the clients' permission
+    testimonials: [
+      { quote: "Replace this with a real review from a client, with their permission.", name: "Client name", city: "Sofia" },
+      { quote: "Real testimonials build a lot of trust. Ask happy clients for two or three sentences.", name: "Client name", city: "Varna" },
+    ],
+  },
+  bg: {
+    title: "За нас",
+    desc: `Запознайте се с екипа на ${SITE.name}.`,
+    h1: `За ${SITE.name}`,
+    lead: "Vita Nuova означава „нов живот“. Помагаме на хората в София да купуват, продават и наемат имоти честно и с грижа.",
+    story: "Нашата история",
+    storyText: [
+      "Vita Nuova означава „нов живот“ – и точно затова помагаме на хората да започнат. Вече 4 години сме експерти в продажбите на недвижими имоти в София и региона и превръщаме търсенето на дом в лесен и спокоен процес.",
+      "За нас всяка сделка е нечия мечта: първото собствено жилище, повече място за растящото семейство или сигурна инвестиция за бъдещето. Затова изслушваме внимателно, проверяваме всеки имот и сме до вас от първия оглед до момента, в който ключовете са в ръката ви.",
+    ],
+    highlights: [
+      { v: "4", l: "години експерти в продажбите" },
+      { v: "+500", l: "сбъднати мечти и доволни клиенти" },
+    ],
+    officeAlt: "София с логото на Vita Nuova и Витоша",
+    team: "Запознайте се с екипа",
+    reviews: "Какво казват клиентите ни",
+    testimonials: [
+      { quote: "Много сме доволни от екипа на Vita Nuova! Помогнаха ни да намерим точно нашия дом, без да ни губят времето с излишни огледи. Изключително коректни и отзивчиви хора, препоръчвам ги!", name: "Радослав Стойков", city: "Божурище" },
+      { quote: "Сърдечни благодарности на Vita Nuova за бързата и успешна продажба на апартамента ни, както и за страхотното съдействие при уреждането на кредита! Точни и коректни професионалисти.", name: "Николай и Виктория Тодорови", city: "София" },
+    ],
+  },
+}[lang];
+---
+
+<Layout title={c.title} description={c.desc}>
+  <section class="bg-brand-900 py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <h1 class="font-display text-4xl font-bold text-white">{c.h1}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-slate-300">{c.lead}</p>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 md:grid-cols-2">
+    <div>
+      <h2 class="font-display text-3xl font-bold text-brand-900">{c.story}</h2>
+      <div class="mt-5 space-y-4 leading-relaxed text-slate-700">
+        {c.storyText.map((p) => <p>{p}</p>)}
+      </div>
+      <dl class="mt-8 grid gap-4 sm:grid-cols-2">
+        {c.highlights.map((h) => (
+          <div class="rounded-xl bg-brand-50 p-5">
+            <dt class="font-display text-3xl font-bold text-brand-500">{h.v}</dt>
+            <dd class="mt-1 text-sm text-slate-600">{h.l}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <img src="/about.jpg" alt={c.officeAlt} class="aspect-[16/9] w-full rounded-2xl object-cover shadow-lg md:self-start" loading="lazy" />
+  </section>
+
+  <section class="bg-brand-50 py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <h2 class="font-display text-center text-3xl font-bold text-brand-900">{c.team}</h2>
+      <div class="mx-auto mt-12 grid max-w-5xl gap-8 md:grid-cols-2">
+        {TEAM.map((m) => <TeamCard member={m} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+    <h2 class="font-display text-center text-3xl font-bold text-brand-900">{c.reviews}</h2>
+    <div class="mt-12 grid gap-8 md:grid-cols-2">
+      {c.testimonials.map((t) => (
+        <figure class="rounded-xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+          <blockquote class="text-lg leading-relaxed text-slate-700 italic">“{t.quote}”</blockquote>
+          <figcaption class="mt-4 font-semibold text-brand-900">{t.name} <span class="font-normal text-slate-500">· {t.city}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+</Layout>

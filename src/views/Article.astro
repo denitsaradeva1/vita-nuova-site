@@ -1,0 +1,63 @@
+---
+import Layout from "../layouts/Layout.astro";
+import NewsCard from "../components/NewsCard.astro";
+import { sortedArticles, formatDate, categoryLabel, type Article } from "../data/news";
+import { langFromUrl, localize } from "../i18n";
+
+interface Props {
+  article: Article;
+}
+const { article: a } = Astro.props;
+const lang = langFromUrl(Astro.url);
+const more = sortedArticles.filter((x) => x.slug !== a.slug).slice(0, 3);
+
+const c = {
+  en: {
+    back: "← All news",
+    loanQ: "Need help with a home loan?",
+    loanLink: "See our financing service →",
+    more: "More news",
+  },
+  bg: {
+    back: "← Всички новини",
+    loanQ: "Нуждаете се от помощ с жилищен кредит?",
+    loanLink: "Вижте нашата услуга за финансиране →",
+    more: "Още новини",
+  },
+}[lang];
+---
+
+<Layout title={a.title[lang]} description={a.excerpt[lang]} image={a.image}>
+  <article class="mx-auto max-w-3xl px-4 py-14 sm:px-6">
+    <a href={localize(lang, "/news")} class="text-sm font-semibold text-brand-700 hover:text-accent-dark">{c.back}</a>
+    <p class="mt-6 text-xs font-semibold tracking-wider text-accent-dark uppercase">
+      {categoryLabel[a.category][lang]} · <time datetime={a.date}>{formatDate(a.date, lang)}</time>
+    </p>
+    <h1 class="font-display mt-2 text-3xl leading-tight font-bold text-brand-900 md:text-4xl">{a.title[lang]}</h1>
+    <img src={a.image} alt="" class="mt-8 aspect-[16/9] w-full rounded-2xl object-cover" />
+    <div class="mt-8 space-y-5 text-lg leading-relaxed text-slate-700">
+      {a.body[lang].map((p) => <p>{p}</p>)}
+    </div>
+    {
+      a.category === "financing" && (
+        <div class="mt-10 rounded-xl bg-brand-50 p-6">
+          <p class="font-semibold text-brand-900">{c.loanQ}</p>
+          <a href={localize(lang, "/financing")} class="mt-2 inline-block font-semibold text-accent-dark hover:underline">{c.loanLink}</a>
+        </div>
+      )
+    }
+  </article>
+
+  {
+    more.length > 0 && (
+      <section class="bg-brand-50 py-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+          <h2 class="font-display text-2xl font-bold text-brand-900">{c.more}</h2>
+          <div class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {more.map((x) => <NewsCard article={x} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Layout>

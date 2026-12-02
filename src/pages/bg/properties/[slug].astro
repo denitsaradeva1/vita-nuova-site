@@ -1,0 +1,11 @@
+---
+import View from "../../../views/Property.astro";
+import { properties } from "../../../data/properties";
+
+export function getStaticPaths() {
+  return properties.map((p) => ({ params: { slug: p.slug }, props: { property: p } }));
+}
+const { property } = Astro.props;
+---
+
+<View property={property} />

@@ -1,0 +1,20 @@
+---
+import Layout from "../layouts/Layout.astro";
+// One 404 page serves both languages, so it shows both.
+---
+
+<Layout title="Page not found / Страницата не е намерена">
+  <section class="mx-auto max-w-xl px-4 py-32 text-center">
+    <p class="font-display text-7xl font-bold text-accent">404</p>
+    <h1 class="mt-4 text-2xl font-semibold text-brand-900">This page doesn't exist</h1>
+    <p class="mt-2 text-slate-600">The property may have been removed, or the link is wrong.</p>
+    <p class="mt-6 text-xl font-semibold text-brand-900" lang="bg">Тази страница не съществува</p>
+    <p class="mt-2 text-slate-600" lang="bg">Имотът може да е премахнат или връзката е грешна.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/" class="btn-dark">Home</a>
+      <a href="/bg" class="btn-dark" lang="bg">Начало</a>
+      <a href="/properties" class="btn-primary">Properties</a>
+      <a href="/bg/properties" class="btn-primary" lang="bg">Имоти</a>
+    </div>
+  </section>
+</Layout>

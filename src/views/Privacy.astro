@@ -1,0 +1,64 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { SITE } from "../config";
+import { langFromUrl } from "../i18n";
+
+const lang = langFromUrl(Astro.url);
+const who = `${SITE.companyLegalName}, ЕИК ${SITE.eik}, ${SITE.address[lang]}`;
+
+// How long inquiries are kept before they are deleted
+const RETENTION_MONTHS = 6;
+
+// TODO before launch:
+// - In the Formspree dashboard, turn off storing submissions (or delete them regularly),
+//   so the only copy of an inquiry is the email in the agency's inbox.
+// - Actually delete inquiry emails after RETENTION_MONTHS.
+// - Have a lawyer review this text.
+
+const c = {
+  en: {
+    title: "Privacy policy",
+    warning: "⚠️ Template only. Have this reviewed by a lawyer before launch so it matches how the agency actually handles data (GDPR).",
+    sections: [
+      { h: "Who we are", p: `${who}, is the controller of the personal data collected through this website. Contact: ${SITE.email}.` },
+      { h: "What we collect and why", p: "This website has no registration, user accounts or client database. The only personal data we receive through it is what you enter in the inquiry form yourself: your name, phone number, email and message. We use it only to answer your inquiry and, if you wish, to arrange a viewing. The legal basis is your consent and steps taken at your request before entering into a contract (Art. 6(1)(a) and (b) GDPR)." },
+      { h: "How we receive and keep it", p: "Your inquiry is sent through the Formspree service and arrives as an email in the agency's inbox. We do not enter your details into a database, we do not use them for advertising or newsletters, and we do not build profiles." },
+      { h: "How long we keep it", p: `We delete inquiries within ${RETENTION_MONTHS} months of our last contact with you. If we sign a contract with you, the data needed for it is kept for as long as the law requires (for example under accounting and anti-money-laundering rules).` },
+      { h: "Who we share it with", p: "We do not sell your data or share it with anyone for advertising. Only the agency staff answering your inquiry can see it, together with the technical providers it passes through: Formspree (form delivery) and our email provider, acting as processors." },
+      { h: "Outside services used by this website", p: "To show fonts and maps, this website loads content from Google Fonts, Google Maps (the office map on the Contact page), OpenStreetMap and unpkg. When it does, your browser sends your IP address to them. If you message us on WhatsApp or Viber, that app's own terms also apply." },
+      { h: "Your rights", p: `You can ask to see, correct or delete your data, or withdraw your consent at any time, by writing to ${SITE.email}. We will delete your inquiry as soon as you ask. You may also lodge a complaint with the Commission for Personal Data Protection (КЗЛД).` },
+      { h: "Cookies", p: "This website does not use tracking cookies. If analytics are added later, this section and a cookie banner must be updated." },
+    ],
+  },
+  bg: {
+    title: "Политика за поверителност",
+    warning: "⚠️ Само шаблон. Преди пускането на сайта текстът трябва да бъде прегледан от юрист, за да отговаря на начина, по който агенцията реално обработва данни (GDPR).",
+    sections: [
+      { h: "Кои сме ние", p: `${who}, е администратор на личните данни, събирани чрез този уебсайт. Контакт: ${SITE.email}.` },
+      { h: "Какви данни събираме и защо", p: "Сайтът няма регистрация, потребителски профили или база данни с клиенти. Единствените лични данни, които получаваме чрез него, са тези, които сами въведете във формата за запитване: име, телефон, имейл и съобщение. Използваме ги само за да отговорим на запитването ви и, ако желаете, да организираме оглед. Правното основание е вашето съгласие и предприемането на стъпки по ваше искане преди сключване на договор (чл. 6, пар. 1, б. „а“ и „б“ от GDPR)." },
+      { h: "Как ги получаваме и съхраняваме", p: "Запитването се изпраща чрез услугата Formspree и пристига като имейл в пощата на агенцията. Не въвеждаме данните ви в база данни, не ги използваме за реклама или бюлетини и не изграждаме профили." },
+      { h: "Колко дълго ги съхраняваме", p: `Изтриваме запитванията до ${RETENTION_MONTHS} месеца след последния ни контакт с вас. Ако сключим договор, данните, необходими за него, се съхраняват толкова дълго, колкото изисква законът (например по счетоводното законодателство и Закона за мерките срещу изпирането на пари).` },
+      { h: "С кого ги споделяме", p: "Не продаваме данните ви и не ги предоставяме на никого за реклама. Достъп до тях имат само служителите на агенцията, които отговарят на запитването, и техническите доставчици, през които то преминава – Formspree (изпращане на формата) и нашият имейл доставчик – в качеството им на обработващи лични данни." },
+      { h: "Външни услуги на сайта", p: "За да покаже шрифтовете и картите, сайтът зарежда съдържание от Google Fonts, Google Maps (картата на офиса в „Контакти“), OpenStreetMap и unpkg. При това вашият браузър изпраща IP адреса си към тях. Ако ни пишете в WhatsApp или Viber, важат и условията на съответното приложение." },
+      { h: "Вашите права", p: `Можете да поискате достъп, коригиране или изтриване на данните си, както и да оттеглите съгласието си по всяко време, като пишете на ${SITE.email}. Ще изтрием запитването ви веднага щом поискате. Можете също да подадете жалба до Комисията за защита на личните данни (КЗЛД).` },
+      { h: "Бисквитки", p: "Този уебсайт не използва проследяващи бисквитки. Ако по-късно бъдат добавени инструменти за анализ, този раздел трябва да бъде обновен и да се добави банер за бисквитки." },
+    ],
+  },
+}[lang];
+---
+
+<Layout title={c.title}>
+  <article class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <h1 class="font-display text-4xl font-bold text-brand-900">{c.title}</h1>
+    <p class="mt-4 rounded-lg bg-amber-50 p-4 text-sm text-amber-900">{c.warning}</p>
+
+    <div class="mt-8 space-y-6 leading-relaxed text-slate-700">
+      {c.sections.map((s) => (
+        <section>
+          <h2 class="text-xl font-semibold text-brand-900">{s.h}</h2>
+          <p class="mt-2">{s.p}</p>
+        </section>
+      ))}
+    </div>
+  </article>
+</Layout>
