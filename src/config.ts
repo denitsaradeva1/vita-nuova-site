@@ -15,7 +15,7 @@ export const SITE = {
   phoneHref: "+359894709539",
   phone2: "088 593 6278", // Hristiyan Radev
   phone2Href: "+359885936278",
-  whatsapp: "359894709539", // digits only, used for the wa.me link
+  viber: "359894709539", // digits only, with country code, used for the Viber chat link
   email: "vitanuova.estate@gmail.com",
   address: tr("3 Papa Yoan Pavel II St., Lozenets, Sofia", "ул. „Папа Йоан Павел II“ № 3, кв. Лозенец, София"),
   hours: tr("Mon–Fri 9:00–18:30 · Sat 10:00–14:00", "Пон–Пет 9:00–18:30 · Съб 10:00–14:00"), // TODO: confirm real hours
@@ -24,8 +24,8 @@ export const SITE = {
   // Create a free form at https://formspree.io and paste the ID here
   formspreeId: "YOUR_FORM_ID",
   social: {
-    facebook: "https://facebook.com/",
-    instagram: "https://instagram.com/",
+    facebook: "https://www.facebook.com/hristian.radev.9",
+    instagram: "https://www.instagram.com/vita_nuova.bg/",
   },
 };
 
@@ -33,7 +33,7 @@ export const NAV: { href: string; label: Tr }[] = [
   { href: "/", label: tr("Home", "Начало") },
   { href: "/properties", label: tr("Properties", "Имоти") },
   { href: "/news", label: tr("News", "Новини") },
-  { href: "/financing", label: tr("Financing", "Финансиране") },
+  { href: "/services", label: tr("Services", "Услуги") },
   { href: "/team", label: tr("Team", "Екип") },
   { href: "/about", label: tr("About us", "За нас") },
   { href: "/contact", label: tr("Contact", "Контакти") },

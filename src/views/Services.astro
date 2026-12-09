@@ -1,0 +1,177 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { SITE } from "../config";
+import { langFromUrl, localize } from "../i18n";
+
+const lang = langFromUrl(Astro.url);
+
+// Partner link for bank offers (keeps the agency's referral code)
+const OFFERS_URL = "https://dilarius.com/offers/?ref=09cab0a870";
+
+const c = {
+  en: {
+    title: "Services",
+    desc: `Credit financing and bank valuation of your property with ${SITE.name}. Mortgage offers from all banks, free and within 24 hours.`,
+    kicker: "What we offer",
+    lead: "Beyond buying, selling and renting, we help you with the financing of your home: from mortgage offers from all banks to the bank valuation of the property.",
+    overview: [
+      { id: "financing", t: "Credit financing", d: "Mortgage offers from all banks in one place, free of charge and within 24 hours." },
+      { id: "valuation", t: "Bank valuation", d: "We arrange the valuation of the property that the bank requires before approving the loan." },
+    ],
+    more: "Learn more ↓",
+
+    finKicker: "Mortgage loan",
+    finTitle: "Credit financing",
+    finLead: "Buying a home or refinancing your mortgage? Get offers from all banks in one place, free of charge and within 24 hours.",
+    cta: "Request free offers",
+    compare: "What you can compare",
+    compareItems: [
+      "Interest rate and APR",
+      "Monthly payment and total amount repaid",
+      "Required down payment and bank fees",
+      "Conditions for the offered rate and early repayment",
+    ],
+    how: "How to get your offers",
+    steps: [
+      "Fill in the request using the button below.",
+      "Say whether you're buying or refinancing, and the amount and term you want.",
+      "Compare the offers and choose the terms that fit your budget.",
+    ],
+
+    valKicker: "Part of the loan process",
+    valTitle: "Bank valuation",
+    valLead: "Before approving a mortgage, the bank needs a valuation of the property by a licensed valuer. The loan amount depends on it, so we take care of it together with you.",
+    valWhat: "What we do for you",
+    valItems: [
+      "Arrange the valuation with a valuer accepted by your bank",
+      "Prepare the property documents the valuer needs",
+      "Coordinate the viewing with the seller and the valuer",
+      "Follow the report through to the bank",
+    ],
+    valWhy: "Why it matters",
+    valWhyText: "The bank lends a share of the valued price, not of the price you agreed with the seller. A timely and well-prepared valuation helps you know early how much the bank will lend and avoid delays before the deed.",
+    valCta: "Ask about a valuation",
+  },
+  bg: {
+    title: "Услуги",
+    desc: `Кредитно финансиране и банкова оценка на имота с ${SITE.name}. Оферти за ипотечен кредит от всички банки – безплатно и до 24 часа.`,
+    kicker: "Какво предлагаме",
+    lead: "Освен при покупка, продажба и наем, Ви помагаме и с финансирането на дома: от оферти за ипотечен кредит от всички банки до банковата оценка на имота.",
+    overview: [
+      { id: "financing", t: "Кредитно финансиране", d: "Оферти за ипотечен кредит от всички банки на едно място – безплатно и до 24 часа." },
+      { id: "valuation", t: "Банкова оценка", d: "Организираме оценката на имота, която банката изисква, преди да одобри кредита." },
+    ],
+    more: "Научете повече ↓",
+
+    finKicker: "Ипотечен кредит",
+    finTitle: "Кредитно финансиране",
+    finLead: "Купувате жилище или рефинансирате ипотечния си кредит? Получете оферти от всички банки на едно място – безплатно и до 24 часа.",
+    cta: "Заявете безплатни оферти",
+    compare: "Какво можете да сравните",
+    compareItems: [
+      "Лихвен процент и ГПР",
+      "Месечна вноска и обща сума за връщане",
+      "Необходимо самоучастие и банкови такси",
+      "Условия за предложената лихва и за предсрочно погасяване",
+    ],
+    how: "Как да получите офертите",
+    steps: [
+      "Попълнете заявката през бутона по-долу.",
+      "Посочете дали купувате имот или рефинансирате кредит, както и желаната сума и срок.",
+      "Сравнете предложенията и изберете условията, които отговарят на бюджета Ви.",
+    ],
+
+    valKicker: "Част от процеса по кредита",
+    valTitle: "Банкова оценка",
+    valLead: "Преди да одобри ипотечен кредит, банката изисква оценка на имота от лицензиран оценител. От нея зависи размерът на кредита, затова се грижим за нея заедно с Вас.",
+    valWhat: "Какво правим за Вас",
+    valItems: [
+      "Организираме оценката с оценител, приет от Вашата банка",
+      "Подготвяме документите за имота, които са нужни на оценителя",
+      "Уговаряме огледа с продавача и оценителя",
+      "Следим докладът да стигне до банката",
+    ],
+    valWhy: "Защо е важна",
+    valWhyText: "Банката отпуска кредит като процент от оценената стойност, а не от цената, договорена с продавача. Навременната и добре подготвена оценка Ви помага да знаете рано колко ще Ви отпусне банката и да избегнете забавяне преди нотариуса.",
+    valCta: "Попитайте за оценка",
+  },
+}[lang];
+
+const card = "rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200";
+---
+
+<Layout title={c.title} description={c.desc}>
+  <section class="bg-brand-900 py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <p class="font-semibold tracking-widest text-accent uppercase">{c.kicker}</p>
+      <h1 class="font-display mt-2 text-4xl font-bold text-white">{c.title}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-slate-300">{c.lead}</p>
+      <div class="mt-10 grid gap-4 md:grid-cols-2">
+        {c.overview.map((s) => (
+          <a href={`#${s.id}`} class="block rounded-2xl bg-white/5 p-6 ring-1 ring-white/10 transition hover:bg-white/10">
+            <h2 class="font-display text-xl font-bold text-white">{s.t}</h2>
+            <p class="mt-2 text-slate-300">{s.d}</p>
+            <p class="mt-4 text-sm font-semibold text-accent">{c.more}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDIT FINANCING -->
+  <section id="financing" class="mx-auto max-w-7xl scroll-mt-24 px-4 pt-20 sm:px-6">
+    <p class="font-semibold tracking-widest text-accent-dark uppercase">{c.finKicker}</p>
+    <h2 class="font-display mt-2 text-3xl font-bold text-brand-900">{c.finTitle}</h2>
+    <p class="mt-4 max-w-2xl text-lg text-slate-600">{c.finLead}</p>
+    <div class="mt-10 grid gap-8 lg:grid-cols-2">
+      <div class={card}>
+        <h3 class="font-display text-2xl font-bold text-brand-900">{c.compare}</h3>
+        <ul class="mt-6 space-y-4">
+          {c.compareItems.map((item) => (
+            <li class="flex items-start gap-3 text-slate-700">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm text-brand-700">✓</span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class={card}>
+        <h3 class="font-display text-2xl font-bold text-brand-900">{c.how}</h3>
+        <ol class="mt-6 space-y-4">
+          {c.steps.map((s, i) => (
+            <li class="flex items-start gap-3 text-slate-700">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-500 text-sm font-semibold text-white">{i + 1}</span>
+              {s}
+            </li>
+          ))}
+        </ol>
+        <a href={OFFERS_URL} target="_blank" rel="noopener" class="btn-primary mt-8 w-full">{c.cta} →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANK VALUATION -->
+  <section id="valuation" class="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:px-6">
+    <p class="font-semibold tracking-widest text-accent-dark uppercase">{c.valKicker}</p>
+    <h2 class="font-display mt-2 text-3xl font-bold text-brand-900">{c.valTitle}</h2>
+    <p class="mt-4 max-w-2xl text-lg text-slate-600">{c.valLead}</p>
+    <div class="mt-10 grid gap-8 lg:grid-cols-2">
+      <div class={card}>
+        <h3 class="font-display text-2xl font-bold text-brand-900">{c.valWhat}</h3>
+        <ul class="mt-6 space-y-4">
+          {c.valItems.map((item) => (
+            <li class="flex items-start gap-3 text-slate-700">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm text-brand-700">✓</span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class={card}>
+        <h3 class="font-display text-2xl font-bold text-brand-900">{c.valWhy}</h3>
+        <p class="mt-6 leading-relaxed text-slate-700">{c.valWhyText}</p>
+        <a href={localize(lang, "/contact")} class="btn-primary mt-8 w-full">{c.valCta} →</a>
+      </div>
+    </div>
+  </section>
+</Layout>

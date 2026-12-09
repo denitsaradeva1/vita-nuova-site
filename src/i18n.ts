@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-// Languages. English lives at /, Bulgarian at /bg/.
+// Languages. Bulgarian (the main language) lives at /, English at /en/.
 // Page text lives in src/views/* (both languages side by side);
 // strings shared by many pages are in `ui` below.
 // ─────────────────────────────────────────────────────────────
@@ -13,18 +13,18 @@ export const tr = (en: string, bg: string): Tr => ({ en, bg });
 export const locale: Record<Lang, string> = { en: "en-GB", bg: "bg-BG" };
 
 /** Work out the language from the page URL */
-export const langFromUrl = (url: URL): Lang => (/^\/bg(\/|$)/.test(url.pathname) ? "bg" : "en");
+export const langFromUrl = (url: URL): Lang => (/^\/en(\/|$)/.test(url.pathname) ? "en" : "bg");
 
-/** "/bg/team/" → "/team" (no language prefix, no trailing slash) */
+/** "/en/team/" → "/team" (no language prefix, no trailing slash) */
 export function stripLang(pathname: string) {
-  const p = pathname.replace(/^\/bg(?=\/|$)/, "").replace(/\/$/, "");
+  const p = pathname.replace(/^\/en(?=\/|$)/, "").replace(/\/$/, "");
   return p === "" ? "/" : p;
 }
 
 /** Turn a site path like "/team" into the right one for the language */
 export function localize(lang: Lang, path: string) {
-  if (lang === "en") return path;
-  return path === "/" ? "/bg" : `/bg${path}`;
+  if (lang === "bg") return path;
+  return path === "/" ? "/en" : `/en${path}`;
 }
 
 export const ui = {
@@ -34,7 +34,7 @@ export const ui = {
     "header.call": "Call",
     "lang.switch": "БГ",
     "lang.switchLabel": "Български",
-    "whatsapp": "Chat on WhatsApp",
+    "viber": "Chat on Viber",
     "footer.nav": "Navigation",
     "footer.contact": "Contact",
     "footer.privacy": "Privacy policy",
@@ -61,7 +61,7 @@ export const ui = {
     "header.call": "Обадете се",
     "lang.switch": "EN",
     "lang.switchLabel": "English",
-    "whatsapp": "Пишете ни в WhatsApp",
+    "viber": "Пишете ни във Viber",
     "footer.nav": "Навигация",
     "footer.contact": "Контакти",
     "footer.privacy": "Политика за поверителност",

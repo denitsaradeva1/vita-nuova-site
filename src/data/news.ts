@@ -1,9 +1,10 @@
 // ─────────────────────────────────────────────────────────────
 // Property news. Sample articles: replace with real ones from the client.
-// Each article gets its own page at /news/<slug> and /bg/news/<slug>.
+// Each article gets its own page at /news/<slug> (Bulgarian) and /en/news/<slug> (English).
 // `body` is a list of paragraphs in each language.
 // ─────────────────────────────────────────────────────────────
 import { tr, locale, type Lang, type Tr } from "../i18n";
+import { SANITY_ID, sanityQuery, sanityImage } from "./sanity";
 
 export type Category = "market" | "financing" | "advice" | "agency";
 
@@ -24,7 +25,7 @@ export const categoryLabel: Record<Category, Tr> = {
   agency: tr("Agency", "Агенция"),
 };
 
-export const articles: Article[] = [
+const sampleArticles: Article[] = [
   {
     slug: "sofia-property-market-overview",
     title: tr(
@@ -62,11 +63,11 @@ export const articles: Article[] = [
     body: {
       en: [
         "Sample article. Explain the steps of getting a home loan: checking eligibility, collecting documents, valuation of the property, bank approval and signing the deed.",
-        "Link readers to the Financing page so they can get in touch for help with their own loan.",
+        "Link readers to the Services page so they can get in touch for help with their own loan.",
       ],
       bg: [
         "Примерна статия. Обяснете стъпките при теглене на жилищен кредит: проверка на възможностите, събиране на документи, оценка на имота, одобрение от банката и подписване на нотариалния акт.",
-        "Насочете читателите към страницата „Финансиране“, за да се свържат с нас за помощ с техния кредит.",
+        "Насочете читателите към страницата „Услуги“, за да се свържат с нас за помощ с техния кредит.",
       ],
     },
   },
@@ -93,6 +94,29 @@ export const articles: Article[] = [
     },
   },
 ];
+
+// ── Articles from the Sanity admin panel (see sanity.ts) ─────
+const ARTICLE_QUERY = `*[_type == "article" && defined(slug.current) && !(_id in path("drafts.**"))] {
+  "slug": slug.current, title, excerpt, date, category, "image": image.asset->url, body
+}`;
+
+/** Text typed in the panel → paragraphs (split on empty lines) */
+const paragraphs = (text = "") => text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+
+async function loadFromSanity(): Promise<Article[]> {
+  const result = await sanityQuery<any[]>(ARTICLE_QUERY);
+  return result.map((d) => ({
+    slug: d.slug,
+    title: d.title,
+    excerpt: d.excerpt,
+    date: d.date,
+    category: d.category,
+    image: d.image ? sanityImage(d.image, 1200) : "",
+    body: { en: paragraphs(d.body?.en), bg: paragraphs(d.body?.bg) },
+  }));
+}
+
+export const articles: Article[] = SANITY_ID ? await loadFromSanity() : sampleArticles;
 
 export const sortedArticles = [...articles].sort((a, b) => b.date.localeCompare(a.date));
 

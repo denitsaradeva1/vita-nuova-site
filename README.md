@@ -62,6 +62,6 @@ src/
 ## Next steps
 
 1. **Sanity CMS**: replace `src/data/properties.ts` with data fetched from Sanity, so listings are managed from an admin panel. Add a Sanity webhook that triggers a Netlify/Vercel rebuild on every change.
-2. **Languages**: English is at `/`, Bulgarian at `/bg/`. Files in `src/pages/` and `src/pages/bg/` are thin wrappers around the views in `src/views/`, so a new page needs a wrapper in both folders.
+2. **Languages**: Bulgarian is at `/`, English at `/en/`. Files in `src/pages/` and `src/pages/en/` are thin wrappers around the views in `src/views/`, so a new page needs a wrapper in both folders.
 3. **Deploy**: push to GitHub, then import the repo in Netlify or Vercel, and connect the `.bg` domain.
 4. **Extras**: sitemap (`@astrojs/sitemap`), analytics (Plausible), mortgage calculator.

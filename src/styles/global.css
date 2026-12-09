@@ -11,15 +11,20 @@
   --color-accent: #c6d6d0;
   --color-accent-dark: #4a5e58;
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  /* Thin, wide geometric sans — close to the lettering in the logo */
-  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  /* One font across the whole site (supports Cyrillic) */
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Headings: light weight with wide letter spacing, like the logo */
+/* "Vita Nuova" name next to the logo: thin, wide lettering like the logo itself */
+.font-logo {
+  font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Headings: same font as the text, set apart by a heavier weight */
 .font-display {
-  font-weight: 400;
-  letter-spacing: 0.04em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 html {
@@ -45,4 +50,55 @@ html {
 }
 @utility label {
   @apply mb-1 block text-sm font-medium text-slate-700;
+}
+
+/* ---------- Animations ---------- */
+
+/* On page load: fade in upwards. Add .fade-up, optionally with a delay via style="--delay: 150ms" */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) both;
+}
+.fade-in {
+  animation: fade-in 1.2s ease-out var(--delay, 0ms) both;
+}
+
+/* On scroll: elements with .reveal fade up when they enter the screen.
+   Only hidden when JS is running (html.js), so content never disappears without JS. */
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.8s ease-out var(--delay, 0ms),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
+}
+html.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respect the visitor's "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .fade-in {
+    animation: none;
+  }
+  html.js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

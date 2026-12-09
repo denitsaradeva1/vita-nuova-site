@@ -4,6 +4,7 @@
 // Text fields have both languages: tr("English", "Български").
 // ─────────────────────────────────────────────────────────────
 import { tr, locale, ui, type Lang, type Tr } from "../i18n";
+import { SANITY_ID, sanityQuery, sanityImage } from "./sanity";
 
 export type DealType = "sale" | "rent";
 export type PropertyType = "apartment" | "house" | "office" | "land";
@@ -45,7 +46,7 @@ export type City = keyof typeof cityLabel;
 const img = (seed: string, n = 4) =>
   Array.from({ length: n }, (_, i) => `https://picsum.photos/seed/${seed}-${i}/1200/800`);
 
-export const properties: Property[] = [
+const sampleProperties: Property[] = [
   {
     slug: "2-bedroom-apartment-lozenets-sofia",
     title: tr("Bright 2-bedroom apartment with Vitosha view", "Светъл тристаен апартамент с гледка към Витоша"),
@@ -270,6 +271,41 @@ export const properties: Property[] = [
     createdAt: "2026-10-05",
   },
 ];
+
+// ── Listings from the Sanity admin panel (see sanity.ts) ─────
+const PROPERTY_QUERY = `*[_type == "property" && defined(slug.current) && !(_id in path("drafts.**"))] | order(_createdAt desc) {
+  "slug": slug.current, title, description, deal, type, price, area, rooms, bathrooms,
+  floor, totalFloors, yearBuilt, city, neighborhood, lat, lng, features,
+  "images": images[].asset->url, featured, status, "createdAt": _createdAt
+}`;
+
+async function loadFromSanity(): Promise<Property[]> {
+  const result = await sanityQuery<any[]>(PROPERTY_QUERY);
+  return result.map((d) => ({
+    slug: d.slug,
+    title: d.title,
+    description: d.description,
+    deal: d.deal,
+    type: d.type,
+    price: d.price,
+    area: d.area,
+    rooms: d.rooms ?? 0,
+    bathrooms: d.bathrooms ?? undefined,
+    floor: d.floor != null && d.totalFloors != null ? [d.floor, d.totalFloors] : undefined,
+    yearBuilt: d.yearBuilt ?? undefined,
+    city: d.city,
+    neighborhood: d.neighborhood,
+    lat: d.lat,
+    lng: d.lng,
+    features: d.features ?? [],
+    images: (d.images ?? []).map((u: string) => sanityImage(u)),
+    featured: !!d.featured,
+    status: d.status ?? "active",
+    createdAt: d.createdAt.slice(0, 10),
+  }));
+}
+
+export const properties: Property[] = SANITY_ID ? await loadFromSanity() : sampleProperties;
 
 // ── Helpers ──────────────────────────────────────────────────
 

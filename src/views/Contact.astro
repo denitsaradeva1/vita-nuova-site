@@ -58,7 +58,7 @@ const c = {
       ))}
       {[
         { t: c.agencyEmail, v: SITE.email, href: `mailto:${SITE.email}` },
-        { t: "WhatsApp / Viber", v: SITE.phone, href: `https://wa.me/${SITE.whatsapp}` },
+        { t: "Viber", v: SITE.phone, href: `viber://chat?number=%2B${SITE.viber}` },
         { t: c.office, v: SITE.address[lang] },
         { t: c.hours, v: SITE.hours[lang] },
       ].map((x) => (
