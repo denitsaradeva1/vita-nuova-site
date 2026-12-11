@@ -32,6 +32,7 @@ export const SITE = {
 export const NAV: { href: string; label: Tr }[] = [
   { href: "/", label: tr("Home", "Начало") },
   { href: "/properties", label: tr("Properties", "Имоти") },
+  { href: "/catalog", label: tr("Catalogue", "Каталог") },
   { href: "/news", label: tr("News", "Новини") },
   { href: "/services", label: tr("Services", "Услуги") },
   { href: "/team", label: tr("Team", "Екип") },

@@ -31,7 +31,7 @@ const langs: Lang[] = ["bg", "en"];
               href={localize(lang, item.href)}
               aria-current={isActive(item.href) ? "page" : undefined}
               class:list={[
-                "px-4 text-[15px] leading-none transition-colors",
+                "px-3 text-[14px] leading-none whitespace-nowrap transition-colors xl:px-4 xl:text-[15px]",
                 // thin vertical line between items
                 i > 0 && "border-l border-white/30",
                 isActive(item.href) ? "font-semibold text-white" : "font-medium text-white/75 hover:text-white",

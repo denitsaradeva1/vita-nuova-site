@@ -25,6 +25,7 @@ npm run preview    # preview the production build
 | Shared labels (form, header, footer) | `src/i18n.ts` |
 | Team | `src/config.ts` (`TEAM`) |
 | News articles | `src/data/news.ts` |
+| Catalogue of new builds (Каталог) | Sanity panel → "Каталог"; sample data in `src/data/buildings.ts` |
 | Logo / favicon | `public/logo.png` (footer), `public/logo-mark-white.png` (header), `public/logo-mark.png` (browser tab) |
 
 ## Project structure
